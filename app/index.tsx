@@ -1,22 +1,20 @@
 import { router } from "expo-router";
-import { Button, useColorScheme, View } from "react-native";
-import { theme } from "../theme/theme";
+import { View } from "react-native";
+import Button from "../components/Button";
+import { useTheme } from "../theme/ThemeProvider";
 
 export default function Index() {
-  const colorScheme = useColorScheme();
-  const backgroundColor = colorScheme === "dark" ? theme.background : "#fff";
-  const textColor = colorScheme === "dark" ? theme.text : theme.background;
-
+  const theme = useTheme();
   return (
     <View
       style={{
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor,
+        backgroundColor: theme.background,
       }}
     >
-      <Button onPress={() => router.push("/auth/signin")} title="Sign in" />
+      <Button onPress={() => router.push("/signin")} title="Sign in" />
     </View>
   );
 }
