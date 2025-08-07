@@ -8,10 +8,24 @@ export const colorPalette = {
   accent2: '#29172A', // analogous magenta
 };
 
-// Theme using the color palette
-export const theme = {
+export const lightTheme = {
+  background: '#fff',
+  text: colorPalette.base,
+  accent: colorPalette.accent1,
+  border: colorPalette.darkShade,
+  button: {
+    light: '#fff',
+    dark: colorPalette.base,
+  },
+};
+
+export const darkTheme = {
   background: colorPalette.base,
   text: colorPalette.lightTint,
   accent: colorPalette.accent1,
   border: colorPalette.darkShade,
+  button: {
+    light: '#fff',
+    dark: colorPalette.base,
+  },
 };
